@@ -1,0 +1,33 @@
+
+name: Build Windows Game
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build game
+        run: pyinstaller --onefile triviagame.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: TriviaGame-Windows
+          path: dist/triviagame.exe
